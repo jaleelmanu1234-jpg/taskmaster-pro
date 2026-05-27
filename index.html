@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskMaster Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; background: #f0f0f0; padding: 20px; max-width: 500px; margin: auto; }
+        h1 { text-align: center; color: #333; }
+        #new-task { width: 65%; padding: 10px; }
+        button { padding: 10px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+        ul { list-style: none; padding: 0; }
+        li { background: white; margin: 8px 0; padding: 12px; display: flex; justify-content: space-between; border-radius: 5px; }
+        .done { text-decoration: line-through; opacity: 0.6; }
+        .delete { background: #f44336; padding: 5px 10px; }
+    </style>
+</head>
+<body>
+    <h1>TaskMaster Pro</h1>
+    <input type="text" id="new-task" placeholder="Add a new task...">
+    <button onclick="addTask()">Add</button>
+    <ul id="task-list"></ul>
+    <script>
+        function addTask() {
+            let input = document.getElementById('new-task');
+            if (input.value === '') return;
+            let li = document.createElement('li');
+            li.innerHTML = `<span onclick="toggleDone(this)">${input.value}</span> <button class="delete" onclick="deleteTask(this)">Delete</button>`;
+            document.getElementById('task-list').appendChild(li);
+            input.value = '';
+        }
+        function toggleDone(span) { span.classList.toggle('done'); }
+        function deleteTask(btn) { btn.parentElement.remove(); }
+    </script>
+</body>
+</html>
